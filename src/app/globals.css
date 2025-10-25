@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+svg .bike-shine {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+svg .cleaning-cloth,
+svg .wet-sparkle,
+svg .drip-trail {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes sparklePulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.wet-sparkle {
+  animation: sparklePulse 4.5s ease-in-out infinite;
+}
+
+@keyframes clothSwish {
+  0% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+
+.cleaning-cloth {
+  animation: clothSwish 3.8s ease-in-out infinite;
+}
+
+@keyframes waterDrip {
+  0% {
+    stroke-dashoffset: 40;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -40;
+    opacity: 0;
+  }
+}
+
+.drip-trail {
+  stroke-dasharray: 14 16;
+  animation: waterDrip 5.6s linear infinite;
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+.bike-shine {
+  mix-blend-mode: screen;
+  animation: shineSweep 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
